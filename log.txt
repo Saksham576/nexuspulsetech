@@ -1,0 +1,7 @@
+>> ['film_chai.py', '139', '140', '151', '159', '160', '165', '171', '178', '179', '180', '181', '187']
+/home/runner/work/nexuspulsetech/nexuspulsetech/film_chai.py:77: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new('foam'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); N=nt.nodes.new; K=nt.links.new
+/home/runner/work/nexuspulsetech/nexuspulsetech/film_chai.py:116: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new('steam'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); N=nt.nodes.new; K=nt.links.new
+00:54.276  render           | Saved: 'out/ubaal/0181.jpg'
+ubaal 181 54.0
