@@ -44,7 +44,7 @@ def tumbler():
     o=obj('glass',V,F,mat('#fbfffc',0,0,1,1.5)); o.visible_shadow=False; return o
 def rin(z): return .52+.155*(max(z,.0)/2.05)**1.1+.003
 def chaimat():
-    m=mat('#c98148',.12,coat=.6,sss=.5,sssr=.10); return m
+    m=mat('#b9743c',.12,coat=.6,sss=.5,sssr=.10); return m
 def chai(level,t,amp,m,foam=1,seed=3):
     """liquid body with a rippling surface, plus froth crowded at the wall"""
     n=96; V=[];F=[]; rs=[0]+list(np.linspace(.03,1,34)); 
