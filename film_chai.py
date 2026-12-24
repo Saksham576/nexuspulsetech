@@ -44,7 +44,15 @@ def tumbler():
     o=obj('glass',V,F,mat('#fbfffc',0,0,1,1.5)); o.visible_shadow=False; return o
 def rin(z): return .52+.155*(max(z,.0)/2.05)**1.1+.003
 def chaimat():
-    m=mat('#a4714c',.12,coat=.6,sss=.5,sssr=.10); return m
+    m=mat('#a4714c',.12,coat=.6,sss=.5,sssr=.10); nt=m.node_tree; b=nt.nodes['Principled BSDF']; N=nt.nodes.new; K=nt.links.new
+    tc=N('ShaderNodeTexCoord'); rot=N('ShaderNodeMapping'); K(tc.outputs['Object'],rot.inputs[0]); state['spin']=rot; sp=N('ShaderNodeSeparateXYZ'); K(tc.outputs['Object'],sp.inputs[0]); ln=N('ShaderNodeVectorMath'); ln.operation='LENGTH'; cb=N('ShaderNodeCombineXYZ'); K(sp.outputs[0],cb.inputs[0]); K(sp.outputs[1],cb.inputs[1]); K(cb.outputs[0],ln.inputs[0])
+    nz=N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=3.4; nz.inputs['Detail'].default_value=7; nz.inputs['Distortion'].default_value=1.3; K(rot.outputs[0],nz.inputs['Vector'])
+    ad=N('ShaderNodeMath'); ad.operation='MULTIPLY_ADD'; ad.inputs[1].default_value=1.15; K(ln.outputs['Value'],ad.inputs[0]); K(nz.outputs[0],ad.inputs[2])
+    rg=N('ShaderNodeMapRange'); rg.interpolation_type='SMOOTHSTEP'; rg.inputs[1].default_value=.98; rg.inputs[2].default_value=1.36; rg.inputs[4].default_value=.8; K(ad.outputs[0],rg.inputs[0])
+    vo=N('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=52; K(rot.outputs[0],vo.inputs['Vector']); vr=N('ShaderNodeMapRange'); vr.inputs[1].default_value=.1; vr.inputs[2].default_value=.6; vr.inputs[3].default_value=.55; vr.inputs[4].default_value=1; K(vo.outputs['Distance'],vr.inputs[0])
+    ge=N('ShaderNodeNewGeometry'); nn=N('ShaderNodeSeparateXYZ'); K(ge.outputs['Normal'],nn.inputs[0]); up=N('ShaderNodeMath'); up.operation='GREATER_THAN'; up.inputs[1].default_value=.6; K(nn.outputs[2],up.inputs[0])
+    f1=N('ShaderNodeMath'); f1.operation='MULTIPLY'; K(rg.outputs[0],f1.inputs[0]); K(vr.outputs[0],f1.inputs[1]); f2=N('ShaderNodeMath'); f2.operation='MULTIPLY'; K(f1.outputs[0],f2.inputs[0]); K(up.outputs[0],f2.inputs[1])
+    mx=N('ShaderNodeMixRGB'); mx.inputs[1].default_value=lin('#a4714c'); mx.inputs[2].default_value=lin('#ecc69c'); K(f2.outputs[0],mx.inputs[0]); K(mx.outputs[0],b.inputs['Base Color']); return m
 def chai(level,t,amp,m,foam=1,seed=3):
     """liquid body with a rippling surface, plus froth crowded at the wall"""
     n=96; V=[];F=[]; rs=[0]+list(np.linspace(.03,1,34)); 
@@ -60,26 +68,45 @@ def chai(level,t,amp,m,foam=1,seed=3):
     N=nl+len(rs)-1
     F=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(N-1) for j in range(n)]
     o=obj('chai',V,F,m); L=[o]
+    state['spin'].inputs['Rotation'].default_value=(0,0,-t*.22)
     if foam: L.append(froth(level,t,R,foam,seed,m))
     return L
 FM=None
+def foammat():
+    """thin soap-film bubble: clear in the middle, bright at the rim"""
+    m=bpy.data.materials.new('foam'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); N=nt.nodes.new; K=nt.links.new
+    o=N('ShaderNodeOutputMaterial'); tr=N('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=lin('#fff1e0'); gl=N('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.04
+    df=N('ShaderNodeBsdfDiffuse'); df.inputs[0].default_value=lin('#efd0ac'); lw=N('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5
+    p=N('ShaderNodeMath'); p.operation='POWER'; p.inputs[1].default_value=3.2; K(lw.outputs['Facing'],p.inputs[0]); q=N('ShaderNodeMath'); q.operation='MULTIPLY'; q.inputs[1].default_value=.75; K(p.outputs[0],q.inputs[0])
+    m1=N('ShaderNodeMixShader'); K(q.outputs[0],m1.inputs[0]); K(tr.outputs[0],m1.inputs[1]); K(df.outputs[0],m1.inputs[2])
+    fr=N('ShaderNodeFresnel'); fr.inputs[0].default_value=1.45; m2=N('ShaderNodeMixShader'); K(fr.outputs[0],m2.inputs[0]); K(m1.outputs[0],m2.inputs[1]); K(gl.outputs[0],m2.inputs[2]); K(m2.outputs[0],o.inputs[0]); return m
 def froth(level,t,R,amount,seed,m):
-    rr=random.Random(seed); V=[];F=[]; seg,rg=10,5
-    for i in range(int(520*amount)):
-        a=rr.random()*TAU+t*.25*(1+rr.random()*.4); q=1-abs(rr.gauss(0,.16)); s=.008+.036*rr.random()**4
-        if q<.05: continue
-        q=min(q,1-s/R); x,y=q*R*math.cos(a),q*R*math.sin(a); b=len(V)
+    """domes packed against the glass without overlapping"""
+    key=('pack',seed,amount if amount>1 else 1)
+    if key not in state:
+        rr=random.Random(seed); L=[]; grid={}
+        for i in range(int(9000*max(1,amount))):
+            q=1-abs(rr.gauss(0,.13)) if rr.random()<.93 else rr.random()**.5; r=.006+.05*rr.random()**(3+5*i/9000)*(1-.6*i/9000/max(1,amount)); a=rr.random()*TAU
+            if q<.05: continue
+            q=min(q,1-r/R); x,y=q*R*math.cos(a),q*R*math.sin(a); c=(int(x/.12),int(y/.12))
+            if any(math.hypot(x-X,y-Y)<(r+W)*.93 for u in(-1,0,1) for v in(-1,0,1) for X,Y,W in grid.get((c[0]+u,c[1]+v),())): continue
+            grid.setdefault(c,[]).append((x,y,r)); L.append((q,a,r,rr.random()))
+        state[key]=L
+    V=[];F=[]; seg,rg=20,7
+    for q,a,s,h in state[key]:
+        if h>amount: continue
+        a+=t*.22; x,y=q*R*math.cos(a),q*R*math.sin(a); b=len(V)
         for j in range(rg+1):
-            e=math.pi*.62*j/rg-.35
-            for k in range(seg): p=TAU*k/seg; V.append((x+s*math.cos(e)*math.cos(p),y+s*math.cos(e)*math.sin(p),level+.008+s*.75*math.sin(e)))
+            e=math.pi/2*j/rg
+            for k in range(seg): p=TAU*k/seg; V.append((x+s*math.cos(e)*math.cos(p),y+s*math.cos(e)*math.sin(p),level+.004+s*.72*math.sin(e)))
         F+=[(b+j*seg+k,b+j*seg+(k+1)%seg,b+(j+1)*seg+(k+1)%seg,b+(j+1)*seg+k) for j in range(rg) for k in range(seg)]
-    return obj('froth',V,F,state['foam'])
+    o=obj('froth',V,F,state['foam']); o.visible_shadow=False; return o
 def stream(level,t,m,top=4.6):
     P=[];r=[]
     for z in np.linspace(level-.05,top,90):
         h=max(0,(z-level)/(top-level)); x=.08+.030*math.sin(5*z+t*21)*(1-h)+.012*math.sin(13*z+t*33); y=-.03+.022*math.sin(6*z+t*19+1)*(1-h)
         w=.052+.05*h**1.4+.011*math.sin(15*z+t*40)+.008*math.sin(31*z+t*57); 
-        if h<.05: w+=.05*(1-h/.05)**2
+        if h<.07: w+=.03*(1-h/.07)**3
         P.append((x,y,z)); r.append(w)
     return stroke(P,r,m,7)
 def steam(n,box,seed,size=(1.6,3.2),k=.5):
@@ -128,7 +155,7 @@ def teardrop(r,m,l=1.0):
     pr=[(x*(1-.62*ss(0,1,z/r)*l),z*(1+.9*l*ss(0,1,z/r))) for x,z in pr]; return lathe(pr,m,28)
 def scene(k):
     reset(int(1600*Q),int(900*Q),44,'AgX - Medium High Contrast',.1,'#131a2c',.5); s=state; s.clear(); s['k']=k; random.seed(2); S.cycles.max_bounces=9; S.cycles.transmission_bounces=9; S.cycles.transparent_max_bounces=24
-    s['foam']=mat('#e2bd98',.1,coat=.7,sss=.5,sssr=.03); s['tea']=chaimat(); s['tmp']=[]
+    s['foam']=foammat(); s['tea']=chaimat(); s['tmp']=[]
     if k==0:
         p=roof(); s['c']=camera(58,.16); bokeh(60,5,((-7,9),(9,22),(-9,-1.2)),(.07,.22)); light((-2,-5,1.5),(0,0,0),2.5,260,'#ffc890'); s['p']=p
         s['rain']=rain(420,3,((-6,6),(1.2,7),(-6,5)),(.3,.8),1.8)
