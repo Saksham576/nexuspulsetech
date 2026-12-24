@@ -7,102 +7,105 @@
   <meta name="description" content="Vertical product ads from your photos for ₹1,499, delivered within 48 hours. Launch films for SaaS and AI startups from $490, delivered in 7 to 10 days." />
   <meta property="og:title" content="NexusPulse Studio: launch films and product ads" />
   <meta property="og:description" content="Product ads for ₹1,499 within 48 hours. Launch films from $490 in 7 to 10 days." />
-  <meta property="og:image" content="https://nexuspulsetech.com/assets/img/og.jpg" />
+  <meta property="og:image" content="https://nexuspulsetech.com/assets/img/og.jpg?v=2" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232E3BFF'/%3E%3Crect x='7' y='6' width='5' height='20' fill='%23D4FF3A'/%3E%3Crect x='15' y='11' width='10' height='10' fill='%23fff'/%3E%3C/svg%3E" />
-  <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/site.css?v=2" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235cbaf5'/%3E%3Cpath d='M8 23V12q5-6 7 1v7q1 6 5 1l4-11' fill='none' stroke='%23fff8ea' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/fonts/rozha.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/site.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="stagey" id="stagey">
-  <nav class="nav" aria-label="Main"><div class="wrap">
-    <a class="brand" href="./">NexusPulse<small>Studio</small></a>
-    <ul><li><a href="#ads">Product ads</a></li><li><a href="#work">Launch films</a></li><li><a href="#pricing">Prices</a></li><li><a href="#faq">Questions</a></li></ul>
-    <a class="btn" href="#contact">Start a project</a>
-  </div></nav>
-    <header class="wrap hero">
-      <div>
-        <h1><span>Launch films</span><span>for software.</span><span>Short ads</span><span>for products.</span></h1>
-        <p class="lede">NexusPulse is a motion studio in Mumbai. We handle the script, the animation and the sound, so you get a finished video.</p>
-        <div class="ctas"><a class="btn" href="#ads">Product ads, ₹1,499</a><a class="btn ghost" href="#work">Launch films, from $490</a></div>
-      </div>
-      <div class="stage"><div class="frames-live" id="frames"><div class="fr a"><img class="on" src="assets/img/halfsies-12.5.jpg" alt="" /></div><div class="fr b"></div></div></div>
-    </header>
-    <div class="wrap timeline">
-      <div class="tl-head"><p id="clipname">Halfsies, a 30 second concept film for an invented app</p><button type="button" id="pause">Pause</button><button type="button" id="openreel">Play reel with sound</button></div>
-      <div class="clips" id="clips" role="group" aria-label="Choose a video to preview"></div>
+  <header class="hero">
+    <nav class="nav" aria-label="Main"><div class="wrap">
+      <a class="brand" href="./">NexusPulse<small>Studio</small></a>
+      <ul><li><a href="#work">Films</a></li><li><a href="#ads">Product ads</a></li><li><a href="#pricing">Launch films</a></li><li><a href="#faq">Questions</a></li></ul>
+      <a class="btn" href="#contact">Start a project</a>
+    </div></nav>
+    <div class="squeeze">
+      <h1>We make products<span class="sr"> move</span></h1>
+      <video id="squeeze" muted playsinline preload="auto" aria-hidden="true"><source src="assets/video/hero-m.mp4" media="(max-width: 700px)" type="video/mp4" /><source src="assets/video/hero.mp4" type="video/mp4" /></video>
     </div>
-  </div>
+    <div class="foot"><div class="wrap">
+      <p>Short ads for things you can hold, and launch films for software. Made in Mumbai.</p>
+      <div class="ctas"><a class="btn" href="#ads">Product ad, ₹1,499</a><a class="btn ghost" href="#pricing">Launch film, from $490</a></div>
+    </div></div>
+  </header>
 
   <main id="main">
-    <section class="band ads" id="ads">
+    <section id="work" aria-label="Films">
+      <div class="wall">
+      <button class="col" type="button" data-film="chhaon" style="--c:#ffb01f;--d:#c4570a;--f:Anek">
+        <video src="assets/video/chhaon-loop.mp4" poster="assets/img/chhaon.jpg" muted loop playsinline preload="none"></video>
+        <span class="was"><img src="assets/img/chhaon-snap.jpg" alt="" width="264" height="339" />Before</span>
+        <span class="cap"><b>chhaon</b><span>Sunscreen that carries its own shade</span><span><i>Play with sound</i>, 11 seconds</span></span>
+      </button>
+      <button class="col" type="button" data-film="jhatka" style="--c:#ff7fa8;--d:#a5123f;--f:Shrikhand">
+        <video src="assets/video/jhatka-loop.mp4" poster="assets/img/jhatka.jpg" muted loop playsinline preload="none"></video>
+        <span class="was"><img src="assets/img/jhatka-snap.jpg" alt="" width="264" height="339" />Before</span>
+        <span class="cap"><b>Jhatka</b><span>Chilli crisp, landing hard</span><span><i>Play with sound</i>, 10 seconds</span></span>
+      </button>
+      <button class="col" type="button" data-film="motiya" style="--c:#9b7bea;--d:#4c2aa8;--f:Gilda">
+        <video src="assets/video/motiya-loop.mp4" poster="assets/img/motiya.jpg" muted loop playsinline preload="none"></video>
+        <span class="was"><img src="assets/img/motiya-snap.jpg" alt="" width="264" height="339" />Before</span>
+        <span class="cap"><b>Motiya</b><span>A jasmine soap and forty bubbles</span><span><i>Play with sound</i>, 11 seconds</span></span>
+      </button>
+      <button class="col" type="button" data-film="baje" style="--c:#0a1030;--d:#050818;--f:Italiana">
+        <video src="assets/video/baje-loop.mp4" poster="assets/img/baje.jpg" muted loop playsinline preload="none"></video>
+        <span class="was"><img src="assets/img/baje-snap.jpg" alt="" width="264" height="339" />Before</span>
+        <span class="cap"><b>Do Baje</b><span>The perfume for two in the morning</span><span><i>Play with sound</i>, 11 seconds</span></span>
+      </button>
+      </div>
+      <div class="wrap under"><p>We invented these four brands to show what we can do, and built every product, snapshot and scene in 3D. They aren’t client work.</p></div>
+    </section>
+
+    <section class="band offer" id="ads" style="padding-top:clamp(28px,4vw,56px)">
       <div class="wrap">
-        <div class="top">
-          <div><h2>One product ad, two openings</h2><p>Send us your product photos. We turn them into a vertical ad with two different first seconds, so you can run both and keep the one people watch.</p></div>
-          <div class="price">₹1,499<small>per ad, half upfront</small></div>
+        <div>
+          <h2>Send a snapshot. Get back an ad.</h2>
+          <p class="say">Your phone photo is enough to start. We plan the idea around your product, use your own colours and lettering, and send a finished vertical ad with sound.</p>
+          <div class="price">₹1,499</div>
+          <ul class="terms"><li>One ad, 15 to 25 seconds, 9:16, with two openings</li><li>Delivered within 48 hours of getting your photos and the upfront half</li><li>Half upfront, half on delivery</li><li>One round of changes</li></ul>
+          <div class="ctas"><a class="btn" href="#contact" data-need="ad">Order a product ad</a><a class="btn ghost" href="work/product-ads.html">See more ads</a></div>
         </div>
-        <div class="adrow">
-          <a class="ad" data-hover href="work/product-ads.html"><div class="m"><img src="assets/img/ad-serum-a.jpg" alt="" loading="lazy" /><video src="assets/video/ad-serum-a-loop.mp4" muted loop playsinline preload="none"></video></div><b>Serum, opening A</b><span class="small">Inside the pore</span></a>
-          <a class="ad" data-hover href="work/product-ads.html"><div class="m"><img src="assets/img/ad-serum-b.jpg" alt="" loading="lazy" /><video src="assets/video/ad-serum-b-loop.mp4" muted loop playsinline preload="none"></video></div><b>Serum, opening B</b><span class="small">The scrub that isn’t working</span></a>
-          <a class="ad" data-hover href="work/product-ads.html"><div class="m"><img src="assets/img/ad-spf-a.jpg" alt="" loading="lazy" /><video src="assets/video/ad-spf-a-loop.mp4" muted loop playsinline preload="none"></video></div><b>Sunscreen, full story</b><span class="small">From white cast to SPF 50+</span></a>
-          <a class="ad" data-hover href="work/product-ads.html"><div class="m"><img src="assets/img/ad-spf-b.jpg" alt="" loading="lazy" /><video src="assets/video/ad-spf-b-loop.mp4" muted loop playsinline preload="none"></video></div><b>Sunscreen, UV camera</b><span class="small">One point, 10 seconds</span></a>
+        <div class="wipe" id="wipe">
+          <img src="assets/img/jhatka-snap.jpg" alt="Plain phone-style snapshot of a jar of chilli crisp on a table" />
+          <video src="assets/video/jhatka-loop.mp4" poster="assets/img/jhatka.jpg" muted loop playsinline preload="none" data-auto></video>
+          <span class="knob" aria-hidden="true"><svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="#14110f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 1.5 8 7 14M19 2l5.5 6-5.5 6" /></svg></span>
+          <em>Snapshot</em><em>Ad</em>
+          <input type="range" id="wipe-x" min="0" max="100" value="50" aria-label="Drag to compare the snapshot with the ad" />
         </div>
-        <p class="small">Practice pieces with AI-generated people and scenes. Minimalist and Foxtale did not commission them.</p>
-        <ul class="terms"><li>15 to 25 seconds, 9:16</li><li>Made from your product photos</li><li>Delivered within 48 hours of getting your photos and the upfront half</li><li>One round of changes</li></ul>
-        <div class="ctas"><a class="btn" href="#contact" data-need="ad">Order a product ad</a><a class="btn ghost" href="work/product-ads.html">Watch them with sound</a></div>
       </div>
     </section>
 
-    <section id="work">
-      <div class="band"><div class="wrap intro"><h2>Launch films, each with its own look</h2><p>These six brands are invented. We wrote each brief ourselves and made the film the way we would for a client, so you can judge the work before you hire us. The seventh piece is a music video we made for fun.</p></div></div>
-      <div class="quilt">
-      <a class="tile big" data-hover href="work/tidewell.html" style="--bg:#ece6da;--fg:#1c2230"><div class="m"><img src="assets/img/tidewell-12.5.jpg" alt="Clay globe with shipping routes drawn across it" loading="lazy" /><video src="assets/video/tidewell-loop.mp4" muted loop playsinline preload="none"></video></div><div><h3>Tidewell</h3><p>3D film for a cold-chain logistics tool, 32 seconds</p></div></a>
-      <a class="tile " data-hover href="work/mira.html" style="--bg:#2a2347;--fg:#fff8f0"><div class="m v"><img src="assets/img/mira-6.4.jpg" alt="Phone ad showing a deep-sleep graph over a dusk sky" loading="lazy" /><video src="assets/video/mira-loop.mp4" muted loop playsinline preload="none"></video></div><div><h3>Mira</h3><p>Vertical ad for a sleep-coaching app, 15 seconds</p></div></a>
-      <a class="tile " data-hover href="work/google-it.html" style="--bg:#0a0a0b;--fg:#eee9df"><div class="m v"><img src="assets/img/google-it-poster.jpg" alt="The words Google It glowing over a dark crowd" loading="lazy" /><video src="assets/video/google-it-loop.mp4" muted loop playsinline preload="none"></video></div><div><h3>Google It!</h3><p>Music video built from search pages, 32 seconds</p></div></a>
-      <a class="tile big" data-hover href="work/halfsies.html" style="--bg:#d4ff3a;--fg:#121019"><div class="m"><img src="assets/img/halfsies-18.3.jpg" alt="Bill-splitting app on a phone with auto-settle switched on" loading="lazy" /><video src="assets/video/halfsies-loop.mp4" muted loop playsinline preload="none"></video></div><div><h3>Halfsies</h3><p>2D launch film for a bill-splitting app, 30 seconds</p></div></a>
-      <a class="tile " data-hover href="work/ledgerline.html" style="--bg:#d3221d;--fg:#fff"><div class="m"><img src="assets/img/ledgerline-8.5.jpg" alt="White 3D bars, the last one short and red" loading="lazy" /><video src="assets/video/ledgerline-loop.mp4" muted loop playsinline preload="none"></video></div><div><h3>Ledgerline</h3><p>Film with Blender 3D for finance software, 20 seconds</p></div></a>
-      <a class="tile " data-hover href="work/brevio.html" style="--bg:#2e3bff;--fg:#fff"><div class="m"><img src="assets/img/brevio-13.8.jpg" alt="Meeting transcript turning into assigned tasks" loading="lazy" /><video src="assets/video/brevio-loop.mp4" muted loop playsinline preload="none"></video></div><div><h3>Brevio</h3><p>Product demo for an AI notes tool, 25 seconds</p></div></a>
-      <a class="tile last" data-hover href="work/loopline.html" style="--bg:#151410;--fg:#ffb23f"><div class="m"><img src="assets/img/loopline-12.1.jpg" alt="Diagram of a webhook delivery failing" loading="lazy" /><video src="assets/video/loopline-loop.mp4" muted loop playsinline preload="none"></video></div><div><h3>Loopline</h3><p>Launch film for a developer tool, 20 seconds</p></div></a>
+    <section class="band two">
+      <div class="wrap">
+        <div><h2>Same ad, two ways in</h2><p>People decide in the first second. So every ad comes with two different openings. Run both, then keep the one that gets watched.</p></div>
+        <figure><button type="button" data-film="jhatka" aria-label="Play opening A with sound"><video src="assets/video/open-a.mp4" poster="assets/img/jhatka.jpg" muted loop playsinline preload="none" data-auto></video></button><figcaption><b>The slam</b>Opening A starts loud</figcaption></figure>
+        <figure><button type="button" data-film="jhatka-b" aria-label="Play opening B with sound"><video src="assets/video/open-b.mp4" poster="assets/img/open-b.jpg" muted loop playsinline preload="none" data-auto></video></button><figcaption><b>The lid</b>Opening B starts close</figcaption></figure>
       </div>
     </section>
 
-    <section class="band" id="pricing">
+    <section class="band launch" id="pricing">
+      <button class="big" type="button" data-film="vasool" aria-label="Play the Vasool launch film with sound"><video src="assets/video/vasool-loop.mp4" poster="assets/img/vasool.jpg" muted loop playsinline preload="none" data-auto></video><span class="btn">Play with sound</span></button>
       <div class="wrap">
-        <div class="intro"><h2>Launch film prices</h2><p>Fixed scope and fixed price, with script, storyboard, original music and two rounds of changes included. Based in India? Ask us for a price in rupees.</p></div>
+        <div class="intro"><h2>Launch films for software</h2><p>Vasool is an invented app that chases unpaid invoices overnight. We gave it a split-flap board, because an invoice turning to “paid” should make a noise.</p></div>
         <div class="plans">
-          <div class="plan"><h3>Launch</h3><div class="cost">$490 <small>per film</small></div><p>A 30 second 2D film or UI demo, plus one vertical cut. Delivered in 7 days.</p><a class="btn" href="#contact" data-need="film">Choose Launch</a></div>
-          <div class="plan"><h3>Signature</h3><div class="cost">$990 <small>per film</small></div><p>A 45 to 60 second film with 3D or a UI demo, plus three cuts: 9:16, 1:1 and a 6 second bumper. Voiceover on request. Delivered in 10 days.</p><a class="btn" href="#contact" data-need="film">Choose Signature</a></div>
-          <div class="plan"><h3>Monthly</h3><div class="cost">$1,490 <small>per month</small></div><p>Up to four feature videos a month in one consistent style, 48 hours per clip. Cancel anytime.</p><a class="btn" href="#contact" data-need="monthly">Choose Monthly</a></div>
+          <div class="plan"><h3>Launch</h3><div class="cost">$490<small>per film</small></div><p>A 30 second 2D film or UI demo, plus one vertical cut. Delivered in 7 days.</p><a class="btn" href="#contact" data-need="film">Choose Launch</a></div>
+          <div class="plan"><h3>Signature</h3><div class="cost">$990<small>per film</small></div><p>A 45 to 60 second film with 3D or a UI demo, plus three cuts: 9:16, 1:1 and a 6 second bumper. Voiceover on request. Delivered in 10 days.</p><a class="btn" href="#contact" data-need="film">Choose Signature</a></div>
+          <div class="plan"><h3>Monthly</h3><div class="cost">$1,490<small>per month</small></div><p>Up to four feature videos a month in one consistent style, 48 hours per clip. Cancel anytime.</p><a class="btn" href="#contact" data-need="monthly">Choose Monthly</a></div>
         </div>
+        <p class="steps" id="process">Every launch film includes the script, storyboard, original music and two rounds of changes. You approve the script and the style frames before we animate. Based in India? Ask us for a price in rupees.</p>
       </div>
     </section>
 
-    <section class="band sched" id="process">
-      <div class="wrap">
-        <h2>What happens, day by day</h2>
-        <div class="track days" aria-hidden="true"><div>Day 1</div><div>Day 2</div><div>Day 3</div><div>Day 4</div><div>Day 5</div><div>Day 6</div><div>Day 7</div></div>
-        <h3 class="tname">Launch film, 7 days</h3>
-        <div class="track">
-          <div class="c" style="background:#2e3bff;color:#fff"><h3>Brief</h3><p>A 15 minute call or a written brief.</p></div>
-          <div class="c" style="background:#d4ff3a"><h3>Script</h3><p>One message, beat by beat. You approve it.</p></div>
-          <div class="c" style="background:#2a2347;color:#fff"><h3>Style frames</h3><p>Key frames in your brand.</p></div>
-          <div class="c" style="background:#d3221d;color:#fff;--d:3"><h3>Animation and sound</h3><p>Motion, 3D, music and sound design, with progress previews along the way.</p></div>
-          <div class="c" style="background:#111114;color:#fff"><h3>Delivery</h3><p>The film and its cuts.</p></div>
-        </div>
-        <h3 class="tname">Product ad, 48 hours at most</h3>
-        <div class="track"><div class="c low" style="background:#ffc91f;--d:2"><p>From your product photos to one finished ad with two openings. The clock starts when your photos and the upfront half arrive.</p></div></div>
-      </div>
-    </section>
-
-    <section class="band">
+    <section class="band night">
       <div class="wrap faq" id="faq">
         <h2>Questions</h2>
         <div>
-          <details open><summary>Is any of this work for real clients?</summary><p>Not the work on this site. The films are for invented brands, and the skincare ads are practice pieces the brands did not commission. Separately, we have edited 29 short videos for local gyms, which we don’t show here because we haven’t asked the gyms for permission.</p></details>
-          <details><summary>Do you use AI?</summary><p>Yes. Product ads use AI-generated scenes and people, built around photos of your real product. Launch films are animated in code (HTML, WebGL and Blender), with AI tools used for drafts and exploration. A person directs every video.</p></details>
-          <details><summary>What do you need from us?</summary><p>For a product ad: clear product photos and a link to the product page. For a launch film: your website, logo, brand colours and fonts if you have them, and access to the product or screenshots. If you have a launch date, tell us and we’ll plan backwards from it.</p></details>
+          <details open><summary>Is any of this work for real clients?</summary><p>Not the work on this site. The films on this page are for brands we invented, and the skincare ads on the product ads page are practice pieces the brands did not commission. Separately, we have edited 29 short videos for local gyms, which we don’t show here because we haven’t asked the gyms for permission.</p></details>
+          <details><summary>Do you use AI?</summary><p>Yes, to write, build and animate. The five films on this page are 3D scenes made in code and rendered in Blender, not AI-generated footage. Some product ads may use AI-generated scenes or people. If yours does, we’ll tell you.</p></details>
+          <details><summary>What do you need from us?</summary><p>For a product ad: a few clear photos (a phone is fine) and a link to the product page. For a launch film: your website, logo, brand colours and fonts if you have them, and access to the product or screenshots. If you have a launch date, tell us and we’ll plan backwards from it.</p></details>
           <details><summary>How do payment and changes work?</summary><p>You pay 50% to start and 50% on delivery. In India you can pay by UPI or bank transfer, and elsewhere by PayPal or Wise. Product ads include one round of changes and launch films include two.</p></details>
           <details><summary>What about music and voiceover?</summary><p>Every launch film comes with original or properly licensed music and sound design. Voiceover is available with Signature.</p></details>
           <details><summary>Which time zones do you work in?</summary><p>We’re in India, and our day overlaps with European working hours and US mornings. Most of our communication is by email.</p></details>
@@ -129,7 +132,7 @@
     </section>
   </main>
   <footer><div class="wrap"><span>© <span data-year>2026</span> NexusPulse Technologies</span><span>Mumbai, India</span><a href="mailto:team@nexuspulsetech.com">team@nexuspulsetech.com</a></div></footer>
-  <dialog id="reel" aria-label="Studio reel"><video src="assets/video/reel.mp4" poster="assets/img/reel-poster.jpg" controls playsinline preload="none"></video><button type="button" id="closereel">Close</button></dialog>
-  <script src="assets/js/site.js?v=2"></script>
+  <dialog id="film" aria-label="Film"><video controls playsinline preload="none"></video><button type="button">Close</button></dialog>
+  <script src="assets/js/site.js?v=3"></script>
 </body>
 </html>
