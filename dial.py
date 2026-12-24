@@ -7,13 +7,15 @@ def dialtex(p='tex/dial.png',N=2400):
     cols=['#0b1238','#2b1d55','#8f3557','#d98650','#e8cf98','#c48a2c','#9c2f1c','#2c1338']   # 8 pahar, from midnight, clockwise
     y,x=np.mgrid[0:N,0:N].astype(np.float32); x=(x+.5)/N*2-1; y=1-(y+.5)/N*2; a=(np.arctan2(x,y)/(2*np.pi))%1; r=np.hypot(x,y)
     C=np.array([[int(c[i:i+2],16) for i in(1,3,5)] for c in cols],np.float32); k=a*8; i=np.floor(k).astype(int)%8; u=k-np.floor(k)
-    im=C[i]*(1-.28*(1-r[...,None])) ; im=im*(1+.10*(u[...,None]-.5))
+    k2=a*8-.5; j=np.floor(k2).astype(int)%8; v=k2-np.floor(k2); v=(v*v*(3-2*v))[...,None]
+    im=(C[j]**2*(1-v)+C[(j+1)%8]**2*v)**.5   # one continuous sky, midnight to midnight
+    im=im*(1.12-.5*np.clip(r-.25,0,1)[...,None]**1.6)
     # hairline cloisonne wires
     d=np.minimum(u,1-u)*r*2*np.pi/8; w=(d<.0045)|(np.abs(r-.93)<.004)|(np.abs(r-.24)<.004)
     im[w]=(225,190,120); m=np.where(w,255,0).astype(np.uint8)
     Image.fromarray(np.clip(im,0,255).astype(np.uint8)).save(p); Image.fromarray(m).save('tex/dialm.png')
 def dialmat():
-    m=mat('#ffffff',.16,0,coat=1); nt=m.node_tree; b=nt.nodes['Principled BSDF']; N=nt.nodes.new; K=nt.links.new
+    m=mat('#ffffff',.16,0,coat=.18); nt=m.node_tree; b=nt.nodes['Principled BSDF']; N=nt.nodes.new; K=nt.links.new
     t=N('ShaderNodeTexImage'); t.image=bpy.data.images.load(os.path.abspath('tex/dial.png')); K(t.outputs[0],b.inputs['Base Color'])
     q=N('ShaderNodeTexImage'); q.image=bpy.data.images.load(os.path.abspath('tex/dialm.png')); q.image.colorspace_settings.name='Non-Color'
     # enamel over engine turning: metallic below, clear coat above
@@ -21,9 +23,9 @@ def dialmat():
     co=N('ShaderNodeTexCoord'); sp=N('ShaderNodeSeparateXYZ'); K(co.outputs['Object'],sp.inputs[0]); at=N('ShaderNodeMath'); at.operation='ARCTAN2'; K(sp.outputs[0],at.inputs[0]); K(sp.outputs[1],at.inputs[1])
     cb=N('ShaderNodeCombineXYZ'); K(sp.outputs[0],cb.inputs[0]); K(sp.outputs[1],cb.inputs[1]); ln=N('ShaderNodeVectorMath'); ln.operation='LENGTH'; K(cb.outputs[0],ln.inputs[0])
     wv=N('ShaderNodeMath'); wv.operation='MULTIPLY'; wv.inputs[1].default_value=34; K(ln.outputs['Value'],wv.inputs[0]); sn=N('ShaderNodeMath'); sn.operation='SINE'; K(wv.outputs[0],sn.inputs[0])
-    an=N('ShaderNodeMath'); an.operation='MULTIPLY'; an.inputs[1].default_value=144; K(at.outputs[0],an.inputs[0]); s1=N('ShaderNodeMath'); s1.operation='MULTIPLY_ADD'; s1.inputs[1].default_value=1.5; K(sn.outputs[0],s1.inputs[0]); K(an.outputs[0],s1.inputs[2])
+    an=N('ShaderNodeMath'); an.operation='MULTIPLY'; an.inputs[1].default_value=144; K(at.outputs[0],an.inputs[0]); s1=N('ShaderNodeMath'); s1.operation='MULTIPLY_ADD'; s1.inputs[1].default_value=1.0; K(sn.outputs[0],s1.inputs[0]); K(an.outputs[0],s1.inputs[2])
     s2=N('ShaderNodeMath'); s2.operation='SINE'; K(s1.outputs[0],s2.inputs[0]); bp=N('ShaderNodeBump'); bp.inputs['Strength'].default_value=.4; bp.inputs['Distance'].default_value=.008; K(s2.outputs[0],bp.inputs['Height']); K(bp.outputs[0],b.inputs['Normal'])
-    b.inputs['Roughness'].default_value=.24; b.inputs['Coat Roughness'].default_value=.02
+    b.inputs['Roughness'].default_value=.3; b.inputs['Coat Roughness'].default_value=.22
     return m
 def crystal():
     """thin anti-reflective sapphire: clear, with only a faint edge reflection"""
@@ -31,7 +33,7 @@ def crystal():
     o=N('ShaderNodeOutputMaterial'); t=N('ShaderNodeBsdfTransparent'); g=N('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value=.0; g.inputs['Color'].default_value=(.75,.8,1,1)
     lw=N('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.12; mu=N('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=.28; K(lw.outputs['Fresnel'],mu.inputs[0])
     x=N('ShaderNodeMixShader'); K(mu.outputs[0],x.inputs[0]); K(t.outputs[0],x.inputs[1]); K(g.outputs[0],x.inputs[2]); K(x.outputs[0],o.inputs[0]); return m
-def leather(col='#2a1410'):
+def leather(col='#4a2216'):
     m=mat(col,.5,coat=.15); nt=m.node_tree; b=nt.nodes['Principled BSDF']; N=nt.nodes.new; K=nt.links.new
     co=N('ShaderNodeTexCoord'); v=N('ShaderNodeTexVoronoi'); v.feature='DISTANCE_TO_EDGE'; v.inputs['Scale'].default_value=16; K(co.outputs['Object'],v.inputs['Vector'])
     r=N('ShaderNodeMapRange'); r.inputs[2].default_value=.09; K(v.outputs[0],r.inputs[0]); bp=N('ShaderNodeBump'); bp.inputs['Strength'].default_value=.5; bp.inputs['Distance'].default_value=.02; K(r.outputs[0],bp.inputs['Height']); K(bp.outputs[0],b.inputs['Normal']); return m

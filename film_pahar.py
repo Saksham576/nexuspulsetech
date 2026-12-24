@@ -7,15 +7,15 @@ def scene(k):
     S.cycles.glossy_bounces=4; s=state; s.clear(); s['k']=k
     if k<3: s['w']=build()
     if k in(0,1):
-        s['L']=studio(); s['c']=camera(85 if k==0 else 70,.16 if k==0 else .2)
+        s['L']=studio(); s['c']=camera(85 if k==0 else 70,.30 if k==0 else .3)
     if k==2:
         s['L']=studio(1.15); s['c']=camera(50,.5)
     if k in(3,4):
         s['E']=face(dict(blue=metal('#1f49d6',.14)))
         s['c']=camera(80 if k==3 else 55,.22 if k==3 else .7)
-        s['key']=light((-8,3,5),(0,0,0),2.0,900,'#ffffff',sy=9); s['fill']=light((8,-3,6),(0,0,0),1.4,260,'#ffffff',sy=8); s['top']=light((0,9,5),(0,0,0),7,240,'#ffffff',sy=1.2)
+        s['key']=light((-8,3,5),(0,0,0),3.0,900,'#ffffff',sy=9); s['fill']=light((8,-3,6),(0,0,0),1.4,260,'#ffffff',sy=8); s['top']=light((0,9,5),(0,0,0),7,240,'#ffffff',sy=1.2)
         if k==4:
-            st=mat('#0c0d12',.38,0,coat=.3,bump=.25,bscale=3); g=plane(80,80,st); g.location=(0,0,-3.4)
+            st=mat('#0c0d12',.38,0,coat=.3,bump=.25,bscale=3); g=plane(80,80,st); g.location=(0,0,-3.4); light((0,14,9),(0,6,-3),6,1500,'#ffb98a',sy=3); light((-12,-6,7),(0,-4,-1),5,420,'#8fb0ff',sy=3)
 # light of the day, by pahar
 DAY=['#3f5cff','#6a55ff','#ff7f8f','#ffb26b','#fff2d8','#ffd08a','#ff6a3a','#7a4bff']
 def daycol(h):
@@ -29,7 +29,7 @@ def frame(f):
     if k<3:
         w=s['w']; tick(w,t,.42 if k==0 else .6); bl=[w.bal,w.fork[0],w.esc,c]+[e for e,_,_ in w.rot]; b=w.ba
     if k==0:
-        a=-1.9+.75*u; r=mix(3.1,2.7,u); look(c,(b[0]+r*math.cos(a),b[1]+r*math.sin(a),mix(2.0,2.75,u)),(b[0]+mix(.1,-.05,u),b[1]+.05,.86),focus=(b[0]+.28*math.cos(a),b[1]+.28*math.sin(a),.86))
+        a=-1.05-.62*u; r=mix(3.1,2.7,u); look(c,(b[0]+r*math.cos(a),b[1]+r*math.sin(a),mix(2.0,2.75,u)),(b[0]+mix(.1,-.05,u),b[1]+.05,.86),focus=(b[0]+.28*math.cos(a),b[1]+.28*math.sin(a),.86))
         s['L'][0].location.x=-7+5*u; aim(s['L'][0],(0,0,0)); return bl
     if k==1:
         e=w.pos['e']; q=w.pos['f']; x=ss(0,1,u)
@@ -39,8 +39,8 @@ def frame(f):
         g=1-ss(.04,.80,u); order=dict(plate=-1.3,wheels=.15,balance=1.35,trainbridge=2.5,barrelbridge=3.2,cock=4.0)
         for n,z in order.items():
             o=w.layers[n]; gg=1-ss(.02+.1*(z+1.3)/5.3,.72+.12*(z+1.3)/5.3,u); o.location.z=z*gg; o.rotation_euler.z=.10*z*gg
-        a=-1.15-.55*u; r=mix(13.5,8.6,ss(0,1,u)); el=mix(.42,.86,ss(0,1,u))
-        look(c,(r*math.cos(a)*math.cos(el),r*math.sin(a)*math.cos(el),r*math.sin(el)+.9*g),(0,0,.3+1.3*g)); return bl+list(w.layers.values())
+        a=-1.15-.55*u; r=mix(17.5,8.8,ss(0,.9,u)); el=mix(.42,.86,ss(0,1,u))
+        look(c,(r*math.cos(a)*math.cos(el),r*math.sin(a)*math.cos(el),r*math.sin(el)+.9*g),(0,0,.3+2.0*g)); return bl+list(w.layers.values())
     E=s['E']
     if k==3:
         d=mix(.27,.34,u); hands(E,d,.36+u*3/60*1.0)
@@ -50,6 +50,6 @@ def frame(f):
     # one whole day passes over the watch
     x=ss(0,.72,u); day=mix(-.02,.80,x); hands(E,day,.13+u*.066); col=daycol(day); s['key'].data.color=col; s['top'].data.color=tuple(.5*q+.5 for q in col)
     A=mix(-2.6,.55,x); s['key'].location=(7.5*math.sin(A),7.5*math.cos(A)*.5+2.4,5.2); aim(s['key'],(0,0,0)); s['key'].data.energy=1150
-    a=-1.95+.42*ss(0,1,u); r=mix(12.2,14.2,ss(0,1,u)); el=mix(.92,1.08,ss(0,1,u))
-    look(c,(r*math.cos(a)*math.cos(el),r*math.sin(a)*math.cos(el),r*math.sin(el)),(mix(0,2.9,ss(.35,1,u)),0,0),focus=(0,0,.2)); return [E['mn'],E['sc'],c]
+    a=-1.95+.42*ss(0,1,u); r=mix(13.2,18.5,ss(0,1,u)); el=mix(.92,1.08,ss(0,1,u))
+    look(c,(r*math.cos(a)*math.cos(el),r*math.sin(a)*math.cos(el),r*math.sin(el)),(mix(0,3.6,ss(.35,1,u)),0,0),focus=(0,0,.2)); return [E['mn'],E['sc'],c]
 run('pahar',CUT[-1],frame)
