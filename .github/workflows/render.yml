@@ -1,0 +1,23 @@
+name: render
+on: { push: { branches: [render] } }
+permissions: { contents: write }
+concurrency: { group: render, cancel-in-progress: true }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 > /dev/null
+          pip install -q bpy==5.3.1 numpy pillow
+      - run: python farm.py 2>&1 | tee log.txt
+        env: { SHARD: '${{ matrix.i }}', SHARDS: '20' }
+      - if: always()
+        run: |
+          mkdir -p out; mkdir /tmp/f; cp -r out log.txt /tmp/f/; cd /tmp/f; git init -q -b frames-${{ matrix.i }}
+          git config user.name render; git config user.email render@users.noreply.github.com; git add -A; git commit -qm "$GITHUB_SHA"
+          for n in 1 2 3 4 5; do git push -qf https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY frames-${{ matrix.i }} && break; sleep $((RANDOM%12+3)); done
