@@ -1,1 +1,3 @@
-Q=0.5 film_soda.py 0 20 40 60 66 85 92 96 104 118 131 132 150 170 195 196 215 240 270 299
+film_pahar.py all
+film_chai.py all
+film_soda.py all

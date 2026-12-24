@@ -59,7 +59,7 @@ function close(t,fr,Y,Rr,G,B){const o=t*330;Y.x.fillRect(0,0,W,H);Y.cut(c=>{for(
  B.x.fillRect(0,842,W,12);for(let i=0;i<34;i++){const X=((i*62-o)%2108+2108)%2108-90;B.x.fillRect(X,856,36,14)}
  train(B,Rr,Y,mix(860,560,t/3.6),842,2.55,t,3,true,[Y,Rr,G]);smoke(B,mix(860,560,t/3.6)-184*2.55,842-450,7,3,1.55,fr,1);
  // tea bushes racing past in front
- for(let i=0;i<16;i++){const X=((i*190-o*1.9)%3040+3040)%3040-420;seed(i+11);const h=88+R()*46;G.x.beginPath();G.x.ellipse(X,1066,150,h+24,0,Math.PI,0);G.x.fill();B.x.beginPath();B.x.ellipse(X+30,1100,150,h,0,Math.PI,0);B.x.fill();const cc=c=>{for(let k=0;k<20;k++){const a=3.3+R()*2.7,r=.3+R()*.62;gouge(c,X+30+140*r*Math.cos(a),1100+h*r*Math.sin(a),X+30+140*r*Math.cos(a)+16*Math.cos(a-.5),1100+h*r*Math.sin(a)-22,5)}};B.cut(cc)}}
+ for(let i=0;i<16;i++){const X=((i*190-o*1.9)%3040+3040)%3040-420;seed(i+11);const h=130+R()*70;G.x.beginPath();G.x.ellipse(X,1066,150,h+24,0,Math.PI,0);G.x.fill();B.x.beginPath();B.x.ellipse(X+30,1100,150,h,0,Math.PI,0);B.x.fill();const cc=c=>{for(let k=0;k<20;k++){const a=3.3+R()*2.7,r=.3+R()*.62;gouge(c,X+30+140*r*Math.cos(a),1100+h*r*Math.sin(a),X+30+140*r*Math.cos(a)+16*Math.cos(a-.5),1100+h*r*Math.sin(a)-22,5)}};B.cut(cc)}}
 function night(t,fr,Y,Rr,G,B){const u=t/2.7;B.x.fillRect(0,0,W,H);const cx=960,cy=560,r=mix(1250,120,Math.pow(ss(-.1,1,u),.8));
  B.cut(c=>{c.beginPath();for(let i=0;i<=60;i++){const a=i/60*6.283;c.lineTo(cx+r*(1+.02*Math.sin(i*5))*Math.cos(a),cy+r*.92*(1+.02*Math.cos(i*7))*Math.sin(a))}c.fill();for(let k=0;k<9;k++){const n=26+k*7;for(let i=0;i<n;i++){seed(k*100+i);const a=(i+.2+.6*R())/n*6.283,q=r*(1.10+k*.16),l=.10+.10*R();const a2=a+l;gouge(c,cx+q*Math.cos(a),cy+q*.92*Math.sin(a),cx+q*Math.cos(a2),cy+q*.92*Math.sin(a2),6+k)}}});
  Y.x.beginPath();Y.x.arc(cx,cy,r*1.02,0,7);Y.x.fill();sun(Rr,cx,cy-r*.12,r*.42,t);Rr.cut(c=>{for(let k=0;k<7;k++)gouge(c,cx-r*.36+k*r*.02,cy+k*r*.035,cx+r*.34-k*r*.02,cy+k*r*.035,r*.009)});
@@ -70,7 +70,7 @@ function poster(t,fr,Y,Rr,G,B){const u=t/4.7,p=k=>fr0(t)>=k; // plates land one 
  if(p(0)){rays(Y,600,470,250,1700,90,t*.02,19);Y.cut(z=>{z.beginPath();z.ellipse(1470,360,520,300,0,0,7);z.filter='blur(60px)';z.fill()})}
  if(p(3)){sun(Rr,600,470,216,t);Rr.cut(c=>{for(let k=0;k<12;k++)gouge(c,410+k*10,500+k*15,790-k*9,500+k*15+(k%2)*4,4.8)});hill(Rr,770,K1,900+t*8,{over:[Y],cuts:1,rows:5,dx:58,dy:34,len:64,lx:.72,ly:.55,w:6,s:3})}
  if(p(6))hill(G,850,K2,300+t*20,{over:[Y,Rr],cuts:1,rows:6,dx:46,dy:32,len:52,lx:.8,ly:.35,w:6,s:9});
- if(p(9)){const X=mix(1330,1010,ss(0,1.1,u));train(B,p(3)?Rr:{x:mk(1,1).getContext('2d'),cut(){}},Y,X,934,1.36,t,4,true,[Y,Rr,G]);smoke(B,X-250,934-236,5,5,.6,fr,1);B.x.fillRect(0,934,W,9);hill(B,1000,[[14,.004,1],[7,.013,0]],t*60,{cuts:1,rows:3,dx:36,dy:24,len:40,lx:.35,ly:-.9,w:5,s:21});birds(B,t,240,210,5,.9);
+ if(p(9)){const X=mix(1330,1010,ss(0,1.1,u));train(B,p(3)?Rr:{x:mk(1,1).getContext('2d'),cut(){}},Y,X,934,1.36,t,4,true,[Y,Rr,G]);smoke(B,X-250,934-236,4,5,.55,fr,1);B.x.fillRect(0,934,W,9);hill(B,1000,[[14,.004,1],[7,.013,0]],t*60,{cuts:1,rows:3,dx:36,dy:24,len:40,lx:.35,ly:-.9,w:5,s:21});birds(B,t,240,210,5,.9);
   const x=B.x;x.textAlign='right';x.textBaseline='alphabetic';x.font='300px rz';x.fillText('5:10',1822,330);x.font='158px rz';x.fillText('to Kurseong',1822,486);
   B.cut(c=>{for(let i=0;i<44;i++){seed(i+900);const X=960+R()*860,Y=110+R()*400;gouge(c,X,Y,X+20+R()*30,Y+3,1.7)}});
   Rr.x.font='46px bs';Rr.x.textAlign='right';Rr.x.letterSpacing='5px';if(p(3))Rr.x.fillText('A SHORT FILM IN FOUR INKS',1826,570)}}

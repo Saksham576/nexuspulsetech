@@ -76,7 +76,7 @@ def spray(t,n,seed,m,at=(0,0,5.0)):
         t0=R.random()**2*.22; q=t-t0
         if q<=0: continue
         a=R.random()*TAU; th=abs(R.gauss(0,.26)); v=R.uniform(5,11.5)*(1-.4*th); k=1.4; d=(1-math.exp(-k*q))/k
-        x,y,z=v*math.sin(th)*math.cos(a)*d,v*math.sin(th)*math.sin(a)*d,v*math.cos(th)*d-4.6*q*q; L.append((at[0]+x,at[1]+y,at[2]+z,.012+.06*R.random()**4))
+        x,y,z=v*math.sin(th)*math.cos(a)*d,v*math.sin(th)*math.sin(a)*d,v*math.cos(th)*d-4.6*q*q; L.append((at[0]+x,at[1]+y,at[2]+z,0.012+.075*R.random()**3))
     return blobs(L or [(0,0,-9,.01)],m,10,6,'spray')
 def lemon():
     m=mat('#ffd31f',.32,coat=.5,sss=.25,sssr=.1,bump=.6,bscale=16); pr=[(.0,-1.22),(.13,-1.2),(.2,-1.1)]+[(.86*math.sin(a)**.85+.02,-1.0*math.cos(a)) for a in np.linspace(.26,math.pi-.26,30)]+[(.2,1.1),(.12,1.17),(0,1.18)]; return lathe(pr,m,72)
@@ -94,7 +94,7 @@ def scene(k):
     S.cycles.max_bounces=12; S.cycles.transmission_bounces=12; S.cycles.transparent_max_bounces=16
     bg=mat('#07767a',.5); cyc(bg,40,7,40,5)
     gl=mat('#dff5ea',0,0,1,1.5); s['b']=bottle(gl); s['w']=mat('#ffffff',0,0,1,1.33); s['bub']=mat('#ffffff',0,0,1,1.0/1.33)
-    s['soda']=mat('#fff6a8',0,0,1,1.33,absorb=('#ffd21f',.75)); s['cond']=cond(1500,3,s['w'])
+    s['soda']=mat('#fff6a8',0,0,1,1.33,absorb=('#ffd822',.85)); s['cond']=cond(1500,3,s['w'])
     s['marble']=ball(.285,mat('#1fae8e',0,0,.85,1.5,coat=1),56); s['ring']=lathe(rnd([(.40,4.86),(.33,4.86),(.33,4.95),(.40,4.95)],.02),mat('#e4371f',.4),60)
     # painted label, straight on the glass
     from PIL import Image,ImageDraw,ImageFont
@@ -105,7 +105,7 @@ def scene(k):
     F=[(i,i+1,n+2+i,n+1+i) for i in range(n)]; uv=[]
     for i in range(n): uv+=[(i/n,0),((i+1)/n,0),((i+1)/n,1),(i/n,1)]
     o=obj('label',V,F,lm,uv); o.rotation_euler.z=-math.pi/2-TAU*.375
-    light((-5,-2,6),(0,0,2.6),1.6,330,'#ffffff',sy=7); light((5.5,1,5),(0,0,2.6),1.0,260,'#fff0c0',sy=8); q=light((0,4.6,2.6),(0,0,2.6),2.6,210,'#fff3b0',sy=4.4); q.visible_camera=False; q.visible_transmission=True; light((2,-8,9),(0,0,2),5,190,'#fff4dc'); light((-1,3,9),(0,5,3),3,420,'#d9fff6')
+    light((-5,-2,6),(0,0,2.6),1.6,330,'#ffffff',sy=7); light((5.5,1,5),(0,0,2.6),1.0,260,'#fff0c0',sy=8); q=light((0,4.6,2.6),(0,0,2.6),3.4,165,'#fff0a8',sy=5.2); q.visible_camera=False; q.visible_transmission=True; light((2,-8,7),(0,0,1.6),4,330,'#fff4dc'); light((-1,3,9),(0,5,3),3,420,'#d9fff6')
     R=random.Random(4)
     if k in(0,3):
         for i,(x,y,z,r) in enumerate([(-1.95,.9,.86,1.2),(1.85,1.5,.86,.3),(-1.1,2.6,.86,2.2)]): q=lemon(); q.location=(x,y,z); q.rotation_euler=(math.pi/2,.2,r)
@@ -126,7 +126,7 @@ def frame(f):
         if q>0: z=max(3.86,up-9*q*q) if q<.33 else 3.86+.10*abs(math.sin((q-.33)*13))*math.exp(-4*(q-.33))
         x=.0 if q<.33 else .16*math.sin((q-.33)*7)*math.exp(-1.6*(q-.33)); mb.location=(x,0,z); mb.rotation_euler=(q*4 if q>0 else 0,.3,0)
         T(soda(3.05+.12*ss(T0,T0+.5,t),t,.02*ss(T0,T0+.2,t),s['soda']),bubbles(t*(.3 if q<0 else .3)+max(0,q)*1.6,3.05,60+int(380*ss(T0,T0+.5,t)),s['bub']))
-        if q>0: T(spray(q,420,8,s['w']))
+        if q>0: T(spray(q,1100,8,s['w']))
         # thumb plunger
         if 'pl' not in s: s['pl']=lathe(rnd([(0,5.75),(.55,5.75),(.62,5.5),(.62,5.16),(.30,5.12),(.27,4.95),(0,4.95)],.07),mat('#e4371f',.3,coat=.6),72)
         s['pl'].location.z=1.1*(1-ss(.35,.8,t))-.16*ss(.86,.95,t)+7*ss(1.05,1.5,t)**2
@@ -135,5 +135,5 @@ def frame(f):
         T(soda(3.12,t,.02,s['soda']),bubbles(t*1.5+3,3.12,620,s['bub'])); mb.location=(.1*math.sin(t*5),0,3.87); mb.rotation_euler=(t*3,0,t)
         a=mix(-1.45,-1.75,u); look(c,(3.6*math.cos(a),3.6*math.sin(a),mix(2.5,3.6,ss(0,1,u))),(0,0,mix(2.6,3.55,ss(0,1,u))),focus=(0,-.62,3.0)); return [c,mb]
     T(soda(3.08,t,.006*(1-u),s['soda']),bubbles(t*.7+9,3.08,260,s['bub'])); mb.location=(0,-.05,3.86)
-    a=mix(-1.40,-1.60,ss(0,1,u)); r=mix(9.6,11.2,ss(0,.8,u)); look(c,(r*math.cos(a),r*math.sin(a),3.0),(0,0,mix(2.7,3.15,ss(0,.8,u))),focus=(0,-.92,2)); return [c]
+    a=mix(-1.40,-1.60,ss(0,1,u)); r=mix(9.0,10.4,ss(0,.8,u)); look(c,(r*math.cos(a),r*math.sin(a),3.0),(0,0,mix(2.7,3.15,ss(0,.8,u))),focus=(0,-.92,2)); return [c]
 run('phataka',CUT[-1],frame)

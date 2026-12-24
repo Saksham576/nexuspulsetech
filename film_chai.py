@@ -44,7 +44,7 @@ def tumbler():
     o=obj('glass',V,F,mat('#fbfffc',0,0,1,1.5)); o.visible_shadow=False; return o
 def rin(z): return .52+.155*(max(z,.0)/2.05)**1.1+.003
 def chaimat():
-    m=mat('#b9743c',.12,coat=.6,sss=.5,sssr=.10); return m
+    m=mat('#a4714c',.12,coat=.6,sss=.5,sssr=.10); return m
 def chai(level,t,amp,m,foam=1,seed=3):
     """liquid body with a rippling surface, plus froth crowded at the wall"""
     n=96; V=[];F=[]; rs=[0]+list(np.linspace(.03,1,34)); 
@@ -128,10 +128,10 @@ def teardrop(r,m,l=1.0):
     pr=[(x*(1-.62*ss(0,1,z/r)*l),z*(1+.9*l*ss(0,1,z/r))) for x,z in pr]; return lathe(pr,m,28)
 def scene(k):
     reset(int(1600*Q),int(900*Q),44,'AgX - Medium High Contrast',.1,'#131a2c',.5); s=state; s.clear(); s['k']=k; random.seed(2); S.cycles.max_bounces=9; S.cycles.transmission_bounces=9; S.cycles.transparent_max_bounces=24
-    s['foam']=mat('#eab884',.1,coat=.7,sss=.5,sssr=.03); s['tea']=chaimat(); s['tmp']=[]
+    s['foam']=mat('#e2bd98',.1,coat=.7,sss=.5,sssr=.03); s['tea']=chaimat(); s['tmp']=[]
     if k==0:
         p=roof(); s['c']=camera(58,.16); bokeh(60,5,((-7,9),(9,22),(-9,-1.2)),(.07,.22)); light((-2,-5,1.5),(0,0,0),2.5,260,'#ffc890'); s['p']=p
-        s['rain']=rain(700,3,((-6,6),(-7,3),(-4,5)),(.3,.8),1.8)
+        s['rain']=rain(420,3,((-6,6),(1.2,7),(-6,5)),(.3,.8),1.8)
         light((-4,-7,3),(0,0,0),3,600,'#ffb878'); light((6,6,6),(0,1,0),4,900,'#8fb6ff'); w=water()
         s['hang']=[teardrop(.062,w) for _ in range(9)]; s['fallw']=[[teardrop(.055,w,.5) for _ in range(3)] for _ in range(9)]
         # water beads lying on the metal
@@ -139,10 +139,10 @@ def scene(k):
         for i in range(150):
             x=R.uniform(-2.8,2.8); y=R.uniform(.05,2.6); b=ball(.02+.05*R.random()**3,w,14); b.scale.z=.6; b.location=(x,y,.17*math.cos(TAU*x/p)+y*.30+.012)
     else:
-        counter(); g=tumbler(); s['c']=camera(*{1:(80,.20),2:(85,.22),3:(62,.17)}[k]); drops(950 if k==3 else 500,4,(-4.5,4.5),(-3.4,3.0),0,(0,0,.62))
+        counter(); g=tumbler(); s['c']=camera(*{1:(80,.20),2:(75,.3),3:(62,.17)}[k]); drops(950 if k==3 else 500,4,(-4.5,4.5),(-3.4,3.0),0,(0,0,.62))
         bokeh(46,11 if k!=3 else 21,((-14,14),(15,26),(.2,6.5)),(.07,.24))
         light((-4.5,3.0,3.2),(0,0,1),2.2,430,'#ffb06a'); light((4.6,1.5,4.5),(0,0,1),2.2,300,'#8db4ff'); light((-3.2,-4.6,3.6),(0,0,.9),1.6,330,'#ffd2a0',sy=3)
-        s['rain']=rain(700,9,((-7,7),(4.2,9),(-1,6)),(.3,.9),1.5,.006)
+        s['rain']=rain(420,9,((-7,7),(4.2,9),(-1,6)),(.3,.9),1.5,.006)
         s['steam']=steam(6 if k==3 else 3,((-.25,.25),(-.2,.3),(3.35,3.6)),6,k=.55 if k==3 else .35)
         if k==3:   # rusk and biscuits beside the glass
             bm=mat('#b06b2c',.75,bump=.5,bscale=9,sss=.1); 
@@ -165,7 +165,7 @@ def frame(f):
         a=mix(-1.75,-1.35,u); look(c,(6.0*math.cos(a),6.0*math.sin(a),mix(2.3,3.0,u)),(.05,0,mix(1.05,1.45,u)),focus=(.05,-.45,lv)); drift(s['steam'],t,c); return [c]
     if k==2:
         s['tmp']=chai(1.55,t,.012*(1-u)+.003,s['tea'],1.25); a=mix(-1.9,-1.5,u)
-        look(c,(2.1*math.cos(a),2.1*math.sin(a),mix(3.5,3.9,u)),(0,0,1.5),focus=(0,-.3,1.55)); drift(s['steam'],t,c); return [c]
-    s['tmp']=chai(1.55,t,.0022,s['tea'],1.0); a=mix(-1.72,-1.50,ss(0,1,u)); r=mix(7.6,9.4,ss(0,1,u))
-    look(c,(r*math.cos(a),r*math.sin(a),mix(1.75,2.1,u)),(mix(.4,1.75,ss(0,1,u)),0,1.32),focus=(0,-.5,1.3)); drift(s['steam'],t,c); return [c]
+        look(c,(1.45*math.cos(a),1.45*math.sin(a),mix(4.3,4.9,u)),(0,0,1.5),focus=(0,-.3,1.55)); drift(s['steam'],t,c); return [c]
+    s['tmp']=chai(1.55,t,.0022,s['tea'],1.0); a=mix(-1.72,-1.50,ss(0,1,u)); r=mix(6.9,8.3,ss(0,1,u))
+    look(c,(r*math.cos(a),r*math.sin(a),mix(1.75,2.1,u)),(mix(.4,1.75,ss(0,1,u)),0,1.25),focus=(0,-.5,1.3)); drift(s['steam'],t,c); return [c]
 run('ubaal',CUT[-1],frame)
