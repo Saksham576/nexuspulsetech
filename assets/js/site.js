@@ -107,34 +107,20 @@ const pick = (need) => { const r = $("need-" + need); if (r) r.checked = true; }
 document.querySelectorAll("[data-need]").forEach((a) => a.addEventListener("click", () => pick(a.dataset.need)));
 pick(new URLSearchParams(location.search).get("need"));
 
-// Form, sent on-page via FormSubmit
-const ENDPOINT = "https://formsubmit.co/ajax/team@nexuspulsetech.com";
-document.querySelectorAll("form[data-kind]").forEach((form) => {
-  const msg = form.querySelector(".formmsg"), btn = form.querySelector("button[type=submit]");
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    if (data._honey) return; // bot
-    data._subject = `${form.dataset.kind}: ${data.need}, ${data.website}`;
-    data._template = "table";
-    btn.disabled = true;
-    msg.textContent = "Sending…";
-    try {
-      const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-      if (!r.ok) throw new Error(r.status);
-      form.reset();
-      msg.textContent = "Sent. We’ll reply within 24 hours.";
-    } catch {
-      const body = Object.entries(data).filter(([k]) => !k.startsWith("_")).map(([k, v]) => `${k}: ${v}`).join("\n");
-      const a = document.createElement("a");
-      a.href = `https://mail.google.com/mail/?view=cm&to=team@nexuspulsetech.com&su=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = "Send it with Gmail";
-      msg.replaceChildren("The form didn’t send. ", a, " or email team@nexuspulsetech.com.");
-    }
-    btn.disabled = false;
-  });
+// Form: opens the visitor's email with the details filled in. They press Send.
+$("brief")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const to = "team@nexuspulsetech.com";
+  const subject = encodeURIComponent(`${d.need}: ${d.website}`);
+  const body = encodeURIComponent(`What I need: ${d.need}\nName: ${d.name}\nProduct or website: ${d.website}\n\n${d.notes}`);
+  const gmail = document.createElement("a");
+  gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
+  gmail.target = "_blank";
+  gmail.rel = "noopener";
+  gmail.textContent = "Open it in Gmail";
+  e.target.querySelector(".formmsg").replaceChildren("Press Send in your email app to finish. If nothing opened: ", gmail, `, or write to ${to}.`);
+  location.href = `mailto:${to}?subject=${subject}&body=${body}`;
 });
 
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));

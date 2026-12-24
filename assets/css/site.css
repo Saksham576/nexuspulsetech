@@ -184,7 +184,6 @@ p { max-width: 62ch; }
 .form input:not([type=radio]), .form textarea { width: 100%; min-height: 50px; padding: 10px 14px; background: #fff; color: #111; border: 0; border-radius: 0; font-size: 17px; }
 .form textarea { min-height: 104px; resize: vertical; }
 .formmsg { grid-column: 1 / -1; min-height: 24px; font-weight: 500; }
-.hp { position: absolute; left: -5000px; }
 @media (max-width: 900px) { .contact .wrap { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .form { grid-template-columns: minmax(0, 1fr); } }
 

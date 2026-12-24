@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232E3BFF'/%3E%3Crect x='7' y='6' width='5' height='20' fill='%23D4FF3A'/%3E%3Crect x='15' y='11' width='10' height='10' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/site.css" />
+  <link rel="stylesheet" href="assets/css/site.css?v=2" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -117,14 +117,12 @@
           <p style="margin:22px 0 28px;font-size:19px">We reply within 24 hours with a first idea. If you’d rather see something first, ask for a free 8 second teaser: we animate your real headline within 48 hours, and you keep the video.</p>
           <a class="mail" href="mailto:team@nexuspulsetech.com">team@nexuspulsetech.com</a>
         </div>
-        <form class="form" id="brief" data-kind="Project brief">
-          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <form class="form" id="brief">
           <fieldset><legend>What do you need?</legend><div class="opts"><label><input type="radio" name="need" id="need-ad" value="Product ad (Rs 1,499)" checked /><span>Product ad, ₹1,499</span></label><label><input type="radio" name="need" id="need-film" value="Launch film (from $490)" /><span>Launch film, from $490</span></label><label><input type="radio" name="need" id="need-monthly" value="Monthly videos ($1,490)" /><span>Monthly videos, $1,490</span></label><label><input type="radio" name="need" id="need-teaser" value="Free 8-sec teaser" /><span>Free 8 second teaser</span></label></div></fieldset>
-          <label>Your name<input id="f-name" name="name" required autocomplete="name" /></label>
-          <label>Email<input id="f-email" name="email" type="email" required autocomplete="email" /></label>
+          <label class="full">Your name<input id="f-name" name="name" required autocomplete="name" /></label>
           <label class="full">Product or website link<input id="f-site" name="website" required inputmode="url" placeholder="yourbrand.com" /></label>
           <label class="full">Anything else? (optional)<textarea id="f-notes" name="notes" placeholder="Launch date, audience, examples you like"></textarea></label>
-          <button class="btn" type="submit" style="justify-self:start">Send brief</button>
+          <button class="btn" type="submit" style="justify-self:start">Continue in email</button>
           <div class="formmsg" aria-live="polite"></div>
         </form>
       </div>
@@ -132,6 +130,6 @@
   </main>
   <footer><div class="wrap"><span>© <span data-year>2026</span> NexusPulse Technologies</span><span>Mumbai, India</span><a href="mailto:team@nexuspulsetech.com">team@nexuspulsetech.com</a></div></footer>
   <dialog id="reel" aria-label="Studio reel"><video src="assets/video/reel.mp4" poster="assets/img/reel-poster.jpg" controls playsinline preload="none"></video><button type="button" id="closereel">Close</button></dialog>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/site.js?v=2"></script>
 </body>
 </html>
