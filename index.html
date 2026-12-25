@@ -12,30 +12,41 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b0d'/%3E%3Cpath d='M9 23V9l14 14V9' fill='none' stroke='%23f3f0ea' stroke-width='4' stroke-linejoin='bevel'/%3E%3C/svg%3E" />
   <link rel="preload" href="assets/fonts/anek.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/site.css?v=4" />
+  <link rel="stylesheet" href="assets/css/site.css?v=5" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="asm" id="asm">
+  <header class="open" id="top">
+    <nav class="nav" aria-label="Main"><div class="wrap">
+      <a class="brand" href="./">NexusPulse<small>Studio</small></a>
+      <ul><li><a href="#work">Films</a></li><li><a href="#ads">Product ads</a></li><li><a href="#pricing">Launch films</a></li><li><a href="#made">How it’s made</a></li><li><a href="#faq">Questions</a></li></ul>
+      <a class="btn" href="#contact">Start a project</a>
+    </div></nav>
+    <video data-auto muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="assets/video/showreel-loop-m.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)">
+      <source src="assets/video/showreel-loop.mp4" type="video/mp4">
+    </video>
+    <div class="say"><div class="wrap">
+      <h1>None of this was filmed</h1>
+      <p>We’re a small studio in Mumbai. We build product ads and launch films in 3D, part by part, down to the screws.</p>
+      <div class="ctas"><button class="btn play" type="button" data-film="showreel">Play showreel with sound</button><a class="btn ghost" href="#ads">Product ad, ₹1,499</a><a class="btn ghost" href="#pricing">Launch film, from $490</a></div>
+    </div></div>
+  </header>
+
+  <section class="asm" id="asm">
     <div class="stage">
       <canvas aria-hidden="true"></canvas>
-      <nav class="nav" aria-label="Main"><div class="wrap">
-        <a class="brand" href="./">NexusPulse<small>Studio</small></a>
-        <ul><li><a href="#work">Films</a></li><li><a href="#ads">Product ads</a></li><li><a href="#pricing">Launch films</a></li><li><a href="#made">How it’s made</a></li><li><a href="#faq">Questions</a></li></ul>
-        <a class="btn" href="#contact">Start a project</a>
-      </div></nav>
       <div class="say"><div class="wrap">
-        <h1>Product films, built part by part</h1>
-        <p>We’re a small studio in Mumbai. We make ads for things you can hold and launch films for software.</p>
-        <div class="ctas"><a class="btn" href="#ads">Product ad, ₹1,499</a><a class="btn ghost" href="#pricing">Launch film, from $490</a></div>
+        <h2>Built part by part</h2>
+        <p>Keep scrolling and this watch puts itself together.</p>
       </div></div>
       <div class="say end"><div class="wrap">
         <h2>This watch has never been made</h2>
-        <p>We built every gear, jewel and screw in 3D, then lit it and filmed it.</p>
+        <p>We built every gear, jewel and screw in 3D, then lit it and moved the camera around it.</p>
         <div class="ctas"><button class="btn play" type="button" data-film="pahar">Play the film with sound</button></div>
       </div></div>
     </div>
-  </header>
+  </section>
 
   <main id="main">
     <section class="band intro" id="work"><div class="wrap">
@@ -45,7 +56,7 @@
 
     <section aria-label="Ubaal chai film">
       <button class="film" type="button" data-film="ubaal" aria-label="Play the Ubaal film with sound"><video src="assets/video/ubaal-loop.mp4" poster="assets/img/ubaal.jpg" muted loop playsinline preload="none" data-auto></video><span class="btn play">Play with sound</span></button>
-      <div class="about"><div class="wrap"><h2>Ubaal</h2><p>Chai on a wet evening. The rain, the pour, the froth and the steam are all 3D, filmed through a virtual lens with very shallow focus.</p></div></div>
+      <div class="about"><div class="wrap"><h2>Ubaal</h2><p>Chai on a wet evening. The rain, the pour, the froth and the steam are all 3D, seen through a virtual lens with very shallow focus.</p></div></div>
     </section>
 
     <section class="band ad" id="ads" aria-label="Product ads"><div class="wrap">
@@ -123,6 +134,6 @@
   </main>
   <footer><div class="wrap"><span>© <span data-year>2026</span> NexusPulse Technologies</span><span>Mumbai, India</span><a href="mailto:team@nexuspulsetech.com">team@nexuspulsetech.com</a></div></footer>
   <dialog id="film" aria-label="Film"><video controls playsinline preload="none"></video><button type="button">Close</button></dialog>
-  <script src="assets/js/site.js?v=4"></script>
+  <script src="assets/js/site.js?v=5"></script>
 </body>
 </html>
