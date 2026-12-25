@@ -68,7 +68,7 @@ html:has(.menu[open]) { overflow: hidden; }
 /* first screen: the showreel, edge to edge */
 .open { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; --bg: #0a0b0d; --fg: #fff; color: #fff; background: #0a0b0d url(../img/showreel-loop.jpg) center / cover; }
 .open video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(6, 7, 9, .72), transparent 17%), linear-gradient(transparent 46%, rgba(6, 7, 9, .86)); pointer-events: none; }
+.open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(6, 7, 9, .88), rgba(6, 7, 9, .66) 8%, transparent 22%), linear-gradient(transparent 46%, rgba(6, 7, 9, .86)); pointer-events: none; }
 /* on the homepage the bar floats over the reel, then turns solid */
 .over { position: fixed; inset: 0 0 auto; --bg: #0a0b0d; --fg: #fff; background: transparent; transition: background-color .25s; }
 .over.solid, .over:has(.menu[open]) { background: var(--ink); }
@@ -77,7 +77,7 @@ html:has(.menu[open]) { overflow: hidden; }
 .open h1 { grid-column: 1 / -1; font-size: clamp(46px, 6vw, 108px); }
 .open .say p { font-size: clamp(18px, 1.45vw, 23px); line-height: 1.4; max-width: 44ch; }
 @media (max-width: 1100px) { .open .say .wrap { grid-template-columns: minmax(0, 1fr); } }
-@media (max-aspect-ratio: 4/5) { .open { background-image: url(../img/showreel-loop-m.jpg); } .open::after { background: linear-gradient(rgba(6, 7, 9, .72), transparent 15%), linear-gradient(transparent 42%, rgba(6, 7, 9, .94) 72%); } }
+@media (max-aspect-ratio: 4/5) { .open { background-image: url(../img/showreel-loop-m.jpg); } .open::after { background: linear-gradient(rgba(6, 7, 9, .88), rgba(6, 7, 9, .66) 8%, transparent 18%), linear-gradient(transparent 42%, rgba(6, 7, 9, .94) 72%); } }
 @media (max-width: 760px) { .open h1 { font-size: 13.4vw; } .open .btn { flex: 1 1 auto; justify-content: center; padding-inline: 14px; } .open .ctas { gap: 10px; } .open .btn.play { flex-basis: 100%; } .open .btn.ghost { flex: 1 1 auto; padding-inline: 4px; font-size: 14.5px; white-space: nowrap; } }
 
 /* hero: a watch movement puts itself together as you scroll */
