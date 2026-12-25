@@ -96,6 +96,8 @@ if (layers) {
   }), { threshold: 0.45 }).observe(layers);
 }
 
+if (document.documentElement.classList.contains("in")) document.querySelectorAll("[data-inr]").forEach((r) => (r.value = r.dataset.inr));
+
 // "Order" links preselect the matching option in the form
 const pick = (need) => { const r = $("need-" + need); if (r) r.checked = true; };
 document.querySelectorAll("[data-need]").forEach((a) => a.addEventListener("click", () => pick(a.dataset.need)));
