@@ -1,8 +1,20 @@
+const root = document.currentScript.src.replace(/assets\/js\/.*/, "");
 const $ = (id) => document.getElementById(id);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (x) => Math.max(0, Math.min(1, x));
 
-// Hero: the watch assembles with the scroll. Frames load coarse to fine, so it works before all have arrived.
+// Menu on small screens: closes on a choice, on Escape and when the page gets wide
+const menu = document.querySelector(".menu");
+if (menu) {
+  const shut = () => (menu.open = false);
+  menu.addEventListener("click", (e) => e.target.closest("a") && shut());
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { shut(); menu.querySelector("summary").focus(); } });
+  matchMedia("(min-width: 1181px)").addEventListener("change", shut);
+}
+const over = document.querySelector(".over");
+if (over) new IntersectionObserver(([e]) => over.classList.toggle("solid", !e.isIntersecting), { rootMargin: "-90px 0px 0px" }).observe($("top"));
+
+// The watch assembles with the scroll. Frames load coarse to fine, so it works before all have arrived.
 const asm = $("asm");
 if (asm) {
   const N = 100, cv = asm.querySelector("canvas"), cx = cv.getContext("2d"), frames = [];
@@ -27,7 +39,7 @@ if (asm) {
     a.style.opacity = 1 - out; a.style.visibility = out === 1 ? "hidden" : "visible";
     b.style.opacity = inn; b.style.visibility = inn ? "visible" : "hidden";
   };
-  const load = async (i) => { const im = new Image(); im.src = `assets/seq/${small ? "s" : "l"}/${String(i).padStart(3, "0")}.webp`; try { await im.decode(); frames[i] = im; draw(true); } catch {} };
+  const load = async (i) => { const im = new Image(); im.src = `${root}assets/seq/${small ? "s" : "l"}/${String(i).padStart(3, "0")}.webp`; try { await im.decode(); frames[i] = im; draw(true); } catch {} };
   if (still) { asm.classList.add("still"); load(N - 1); }
   else {
     const order = [0]; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < N; i += step) if (!order.includes(i)) order.push(i);
@@ -54,7 +66,7 @@ if (film) {
   const v = film.querySelector("video");
   document.querySelectorAll("[data-film]").forEach((b) => b.addEventListener("click", () => {
     film.classList.toggle("wide", !b.dataset.film.startsWith("phataka"));
-    v.src = `assets/video/${b.dataset.film}.mp4`;
+    v.src = `${root}assets/video/${b.dataset.film}.mp4`;
     film.showModal();
     v.play().catch(() => {});
   }));
@@ -68,8 +80,8 @@ document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("clic
   const reel = $("reel"), v = reel.querySelector("video");
   document.querySelectorAll("[data-open]").forEach((o) => o.setAttribute("aria-pressed", o === b));
   reel.dataset.film = b.dataset.open;
-  v.poster = `assets/img/${b.dataset.open}.jpg`;
-  v.src = `assets/video/${b.dataset.open}-loop.mp4`;
+  v.poster = `${root}assets/img/${b.dataset.open}.jpg`;
+  v.src = `${root}assets/video/${b.dataset.open}-loop.mp4`;
   if (!still) v.play().catch(() => {});
 }));
 
